@@ -26,7 +26,7 @@ namespace StockTray
         private readonly NotifyIcon _trayIcon;
         private readonly System.Windows.Forms.Timer _timer;
         // Public GitHub repo whose releases BuildRelease.ps1 uploads to
-        private const string RepoUrl = "https://github.com/kreaton/StockTray";
+        internal const string RepoUrl = "https://github.com/kreaton/StockTray";
 
         private readonly UpdateManager _updateManager = new(new GithubSource(RepoUrl, accessToken: null, prerelease: false));
         private readonly ContextMenuStrip _menu;

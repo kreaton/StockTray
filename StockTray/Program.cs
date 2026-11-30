@@ -20,12 +20,17 @@ namespace StockTray
             if (!isFirst)
                 return;
 
+            // Check GitHub for a newer version in the background; it installs after the app closes.
+            BackgroundUpdate.Start(TrayApplicationContext.RepoUrl);
+
             Application.SetHighDpiMode(HighDpiMode.SystemAware);
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
 
             // No main form — this app lives entirely in the system tray.
             Application.Run(new TrayApplicationContext());
+
+            BackgroundUpdate.ApplyOnExit();
         }
     }
 }

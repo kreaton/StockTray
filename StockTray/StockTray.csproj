@@ -14,6 +14,7 @@
 
   <ItemGroup>
     <EmbeddedResource Include="stock_chart_icon.ico" />
+    <EmbeddedResource Include="Assets\bmc-button.png" />
     <EmbeddedResource Include="preview_master.png" />
   </ItemGroup>
 

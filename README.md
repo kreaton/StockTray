@@ -7,7 +7,9 @@
 ![WinForms](https://img.shields.io/badge/UI-WinForms-lightgrey)
 [![GitHub stars](https://img.shields.io/github/stars/kreaton/StockTray?style=flat&logo=github&color=yellow)](https://github.com/kreaton/StockTray/stargazers)
 
-⭐ If Stock Tray earns a place on your machine, [star it on GitHub](https://github.com/kreaton/StockTray) — it's free, made by one developer, and stars are how other people find it.
+⭐ If Stock Tray earns a place on your machine, [star it on GitHub](https://github.com/kreaton/StockTray) — it's free, made by one developer, and stars are how other people find it. I'd also be grateful if you <a href="https://www.buymeacoffee.com/phejndorf"><img src="https://img.shields.io/badge/buy%20me%20a%20coffee-FFDD00?style=flat&logo=buymeacoffee&logoColor=black" alt="buy me a coffee ☕" align="top"></a> to show your appreciation.
+
+⬇️ **[Download the installer](https://github.com/kreaton/StockTray/releases/latest/download/StockTray-win-Setup.exe)** · [How to install](#install)
 
 ![Stock Tray: your watchlist in the Windows notification area](images/banner.png)
 
@@ -19,11 +21,11 @@ The tray icon shows the biggest move in your watchlist, and a notification tells
 
 **[Download the installer](https://github.com/kreaton/StockTray/releases/latest/download/StockTray-win-Setup.exe)** and run it. If your PC doesn't have the .NET 10 Desktop Runtime yet, the installer adds it.
 
-The installer isn't code-signed, so Windows may warn you about it. To continue, choose **More info → Run anyway**.
+The installer isn't code-signed and not many people have downloaded it yet, so expect warnings along the way.
+
+The [illustrated install guide](https://kreaton.github.io/WindowsApps/#install) shows each step, and also covers [other blockers](https://kreaton.github.io/WindowsApps/#blocked) such as Smart App Control, antivirus and work PCs.
 
 Windows may hide new tray icons behind the **^** arrow on the taskbar. Drag the icon out onto the taskbar to keep it in view.
-
-The app checks for a newer version each time it starts and downloads it in the background. It installs when the app closes, or at the next start if it was still running when you signed out. To update right away, right-click the icon and choose **Check for updates...**. To remove the app, use **Settings → Apps → Installed apps** in Windows.
 
 ## How to use it
 

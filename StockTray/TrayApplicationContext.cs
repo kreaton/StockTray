@@ -23,6 +23,7 @@ namespace StockTray
 
         private readonly NotifyIcon _trayIcon;
         private readonly System.Windows.Forms.Timer _timer;
+        private readonly System.Windows.Forms.Timer _updateTimer;
         // Public GitHub repo whose releases BuildRelease.ps1 uploads to
         internal const string RepoUrl = "https://github.com/kreaton/StockTray";
 
@@ -76,6 +77,11 @@ namespace StockTray
             _timer = new System.Windows.Forms.Timer { Interval = PollIntervalMs() };
             _timer.Tick += OnTick;
             _timer.Start();
+
+            // The app can run for weeks, so it also looks for a new version while it runs. That one is then ready when the app or Windows closes.
+            _updateTimer = new System.Windows.Forms.Timer { Interval = (int)Updater.CheckInterval.TotalMilliseconds };
+            _updateTimer.Tick += (_, _) => _ = Updater.DownloadLatestAsync();
+            _updateTimer.Start();
 
             _ = RefreshAsync();
         }

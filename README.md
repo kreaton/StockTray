@@ -91,7 +91,7 @@ The repository must stay public, because the update check reads its releases wit
 All of these are in the `StockTray` folder.
 
 - `Program.cs`: entry point, starts the tray application
-- `BackgroundUpdate.cs`: checks for and downloads updates at start, installs them when the app closes
+- `Updater.cs`: checks for and downloads updates at start, installs them when the app closes
 - `TrayApplicationContext.cs`: polling, tray icon, menu, alerts and updates
 - `YahooFinanceClient.cs`: fetches and parses a quote for one symbol
 - `Quote.cs`: a price snapshot, or the error, for one symbol

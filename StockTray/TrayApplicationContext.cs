@@ -8,8 +8,6 @@ using System.Media;
 using System.Runtime.InteropServices;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using Velopack;
-using Velopack.Sources;
 
 namespace StockTray
 {
@@ -28,7 +26,6 @@ namespace StockTray
         // Public GitHub repo whose releases BuildRelease.ps1 uploads to
         internal const string RepoUrl = "https://github.com/kreaton/StockTray";
 
-        private readonly UpdateManager _updateManager = new(new GithubSource(RepoUrl, accessToken: null, prerelease: false));
         private readonly ContextMenuStrip _menu;
         private readonly ToolStripMenuItem _statusItem;
         private readonly ToolStripSeparator _afterStatusSeparator;
@@ -40,6 +37,7 @@ namespace StockTray
 
         private StockSettings _settings;
         private bool _isRefreshing;
+        private bool _exiting;
 
         public TrayApplicationContext()
         {
@@ -293,7 +291,7 @@ namespace StockTray
 
         private async void OnCheckForUpdates(object? sender, EventArgs e)
         {
-            if (!_updateManager.IsInstalled)
+            if (!Updater.IsAvailable)
             {
                 MessageBox.Show("Updates are only available in the installed app.", "Update Check", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
@@ -301,28 +299,33 @@ namespace StockTray
 
             try
             {
-                var newVersion = await _updateManager.CheckForUpdatesAsync();
-                if (newVersion == null)
+                if (await Updater.DownloadLatestAsync() is not { } update)
                 {
                     MessageBox.Show("No updates available.", "Update Check", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     return;
                 }
 
+                if (Updater.IsAnotherCopyRunning())
+                {
+                    MessageBox.Show(
+                        $"Version {update.Version} is ready. It installs when you close all open copies of the app.",
+                        "Update Available", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    return;
+                }
+
                 var confirm = MessageBox.Show(
-                    $"A new version ({newVersion.TargetFullRelease.Version}) is available. Do you want to download and install it now?",
+                    $"Version {update.Version} is ready. Do you want to restart the app and install it now?\n\nIf you choose No, it installs when you close the app.",
                     "Update Available", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-                if (confirm != DialogResult.Yes)
+                // Exit in the tray menu aborts an open question, which Windows Forms reports as Yes
+                if (confirm != DialogResult.Yes || _exiting)
                     return;
 
-                await _updateManager.DownloadUpdatesAsync(newVersion);
-
-                // The restart ends the process without going through OnExit, so hide the icon here
-                _trayIcon.Visible = false;
-                _updateManager.ApplyUpdatesAndRestart(newVersion);
+                // Installs once the app has closed the normal way
+                Updater.RestartAfterInstall();
+                OnExit(sender, e);
             }
             catch (Exception ex)
             {
-                _trayIcon.Visible = true;
                 MessageBox.Show($"Update failed: {ex.Message}", "Update Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
@@ -337,6 +340,7 @@ namespace StockTray
 
         private void OnExit(object? sender, EventArgs e)
         {
+            _exiting = true;
             _timer.Stop();
             _trayIcon.Visible = false;
             _trayIcon.Dispose();

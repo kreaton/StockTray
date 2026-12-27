@@ -36,13 +36,15 @@ namespace StockTray
             "StockTray",
             "settings.json");
 
-        public static StockSettings Load()
+        public static StockSettings Load() => Load(FilePath);
+
+        internal static StockSettings Load(string path)
         {
             try
             {
-                if (File.Exists(FilePath))
+                if (File.Exists(path))
                 {
-                    var json = File.ReadAllText(FilePath);
+                    var json = File.ReadAllText(path);
                     var loaded = JsonSerializer.Deserialize<StockSettings>(json);
                     if (loaded != null)
                     {
@@ -130,6 +132,20 @@ namespace StockTray
             }
 
             return imported;
+        }
+
+        /// <summary>The page to open for a ticker, or the market's home page without one.</summary>
+        internal string UrlFor(string? symbol)
+        {
+            if (string.IsNullOrEmpty(symbol))
+            {
+                return string.IsNullOrWhiteSpace(MarketHomeUrl) ? "https://finance.yahoo.com/" : MarketHomeUrl;
+            }
+
+            string template = string.IsNullOrWhiteSpace(TickerQuoteUrlTemplate)
+                ? "https://finance.yahoo.com/quote/%ASIN%/"
+                : TickerQuoteUrlTemplate;
+            return template.Replace("%ASIN%", Uri.EscapeDataString(symbol), StringComparison.OrdinalIgnoreCase);
         }
 
         public StockSettings Clone() => new()

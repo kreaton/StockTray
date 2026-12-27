@@ -15,9 +15,11 @@ namespace StockTray
     {
         private readonly HttpClient _http;
 
-        public YahooFinanceClient()
+        public YahooFinanceClient() : this(new HttpClientHandler()) { }
+
+        internal YahooFinanceClient(HttpMessageHandler handler)
         {
-            _http = new HttpClient
+            _http = new HttpClient(handler)
             {
                 Timeout = TimeSpan.FromSeconds(10)
             };

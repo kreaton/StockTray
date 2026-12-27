@@ -122,22 +122,7 @@ namespace StockTray
         {
             try
             {
-                string url;
-                if (string.IsNullOrEmpty(symbol))
-                {
-                    url = string.IsNullOrWhiteSpace(_settings.MarketHomeUrl)
-                        ? "https://finance.yahoo.com/"
-                        : _settings.MarketHomeUrl;
-                }
-                else
-                {
-                    string template = string.IsNullOrWhiteSpace(_settings.TickerQuoteUrlTemplate)
-                        ? "https://finance.yahoo.com/quote/%ASIN%/"
-                        : _settings.TickerQuoteUrlTemplate;
-                    url = template.Replace("%ASIN%", Uri.EscapeDataString(symbol), StringComparison.OrdinalIgnoreCase);
-                }
-
-                Process.Start(new ProcessStartInfo(url) { UseShellExecute = true });
+                Process.Start(new ProcessStartInfo(_settings.UrlFor(symbol)) { UseShellExecute = true });
             }
             catch
             {
@@ -238,7 +223,7 @@ namespace StockTray
             }
         }
 
-        private static string FormatPercent(double changePercent)
+        internal static string FormatPercent(double changePercent)
         {
             string sign = changePercent > 0 ? "+" : "";
             return $"{sign}{changePercent:0.00}%";
